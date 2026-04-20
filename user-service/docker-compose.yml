@@ -1,0 +1,29 @@
+services:
+  api:
+    build:
+      context: .
+      target: development
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: sqlite+aiosqlite:///./user_service.db
+      SECRET_KEY: dev-secret-key-change-in-production
+      DEBUG: "true"
+    volumes:
+      - ./app:/app/app
+      - sqlite_data:/app/data
+
+  test:
+    build:
+      context: .
+      target: development
+    environment:
+      DATABASE_URL: sqlite+aiosqlite:///./test_user_service.db
+      SECRET_KEY: test-secret-key
+    volumes:
+      - ./app:/app/app
+      - ./tests:/app/tests
+    command: pytest
+
+volumes:
+  sqlite_data:
